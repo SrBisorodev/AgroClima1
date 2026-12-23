@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173E32">
+  <title>AgroClima · Meus terrenos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/fields.css">
+  <link rel="stylesheet" href="css/mapa-geral.css">
+  <link rel="stylesheet" href="css/tema.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2c4.5 3.2 7 7 7 11a7 7 0 0 1-14 0c0-4 2.5-7.8 7-11z" fill="#26734D"/>
+        <path d="M12 10v10" stroke="#B5E6A8" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <p class="brand-name">AgroClima</p>
+        <p class="brand-slogan">Inteligência climática para o campo</p>
+      </div>
+    </div>
+
+    <button id="btn-add-field" class="icon-button" type="button" aria-label="Adicionar terreno">+</button>
+  </header>
+
+  <main class="app-main">
+    <h1 class="page-title">Meus terrenos</h1>
+
+    <section class="mapa-geral" aria-label="Mapa dos terrenos">
+      <p class="mapa-geral-titulo">Onde estão seus terrenos</p>
+
+      <div id="mapa-geral"></div>
+
+      <p id="coordenadas-pino" class="mapa-coordenadas">Alfinete: aguardando GPS</p>
+
+      <p id="mensagem-mapa-geral" class="mapa-mensagem" role="status" aria-live="polite">
+        Toque em uma área para abrir o terreno. Toque em "Usar meu GPS" para atualizar o alfinete.
+      </p>
+
+      <div class="mapa-geral-acoes">
+        <button id="btn-meu-gps" class="mapa-acao" type="button">Usar meu GPS</button>
+        <button id="btn-ver-terrenos" class="mapa-acao" type="button">Ver todos os terrenos</button>
+      </div>
+    </section>
+
+    <section id="empty-state" class="empty-state">
+      <p class="empty-text">Você ainda não possui terrenos cadastrados.</p>
+      <button id="btn-first-field" class="btn btn-primary" type="button">
+        Adicionar meu primeiro terreno
+      </button>
+    </section>
+
+    <ul id="field-list" class="field-list" hidden></ul>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/mapa-geral.js"></script>
+</body>
+</html>

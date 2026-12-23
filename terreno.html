@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173E32">
+  <title>AgroClima · Detalhes do terreno</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/maps.css">
+  <link rel="stylesheet" href="css/weather.css">
+  <link rel="stylesheet" href="css/tema.css">
+</head>
+<body>
+
+  <div class="map-screen">
+
+    <header class="map-header">
+      <a href="index.html" class="back-link" aria-label="Voltar para Meus terrenos">←</a>
+      <p class="map-title" id="titulo-terreno">Carregando...</p>
+      <span class="header-spacer" aria-hidden="true"></span>
+    </header>
+
+    <div id="mapa" aria-label="Mapa de satélite com as áreas do terreno"></div>
+
+    <div class="map-controls">
+      <button id="btn-zoom-terreno" class="map-fab" type="button" aria-label="Centralizar no terreno">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M3 21v-8h2v4.6L17.6 5H13V3h8v8h-2V6.4L6.4 19H11v2Z"/>
+        </svg>
+      </button>
+    </div>
+
+    <section class="map-panel terreno-panel">
+
+      <div class="painel-topo">
+        <div class="map-stats">
+          <span class="map-stats-label">Área total</span>
+          <span class="map-stats-value" id="area-total">0,00 ha</span>
+        </div>
+        <button id="btn-expandir" class="btn-expandir" type="button" aria-expanded="true">Ocultar</button>
+      </div>
+
+      <div id="painel-detalhes" class="painel-detalhes">
+
+        <p class="map-message" id="mensagem-terreno" role="status" aria-live="polite"></p>
+
+        <ul id="lista-poligonos" class="polygon-list" hidden></ul>
+
+        <button id="btn-apagar-area" class="btn btn-perigo btn-block" type="button" disabled>
+          Apagar área selecionada
+        </button>
+
+        <section id="bloco-clima" class="weather-panel" aria-live="polite">
+          <p class="clima-aviso">Carregando clima...</p>
+        </section>
+
+        <button id="btn-adicionar-area" class="btn btn-primary btn-block" type="button">
+          Marcar área no mapa
+        </button>
+
+        <section id="secao-edicao" class="edicao-terreno">
+
+          <button id="btn-editar-nome" class="btn btn-secundario btn-block" type="button">
+            Editar nome do terreno
+          </button>
+
+          <form id="form-nome" class="form-nome" hidden>
+            <input id="input-nome" name="nome" type="text" maxlength="60" autocomplete="off" required>
+            <p id="erro-nome-terreno" class="map-message erro" hidden></p>
+            <div class="form-nome-acoes">
+              <button id="btn-cancelar-nome" class="btn btn-secundario" type="button">Cancelar</button>
+              <button id="btn-salvar-nome" class="btn btn-primary" type="submit">Salvar nome</button>
+            </div>
+          </form>
+
+          <button id="btn-excluir-terreno" class="btn btn-perigo btn-block" type="button">
+            Excluir terreno
+          </button>
+
+        </section>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
+
+  <script type="module" src="js/terreno.js"></script>
+  <script type="module" src="js/weather-panel.js"></script>
+  <script type="module" src="js/edicao-terreno.js"></script>
+</body>
+</html>

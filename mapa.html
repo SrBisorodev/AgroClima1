@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173E32">
+  <title>AgroClima · Mapa do terreno</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Biblioteca de mapas (MapLibre GL JS) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
+
+  <!-- Estilos do projeto -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/maps.css">
+  <link rel="stylesheet" href="css/tema.css">
+</head>
+<body>
+
+  <div class="map-screen" id="tela-mapa">
+
+    <!-- Cabeçalho sobre o mapa -->
+    <header class="map-header">
+      <a href="novo-terreno.html" class="back-link" aria-label="Voltar">←</a>
+      <p class="map-title" id="titulo-terreno">Marcar terreno</p>
+      <span class="header-spacer" aria-hidden="true"></span>
+    </header>
+
+    <!-- Área onde o mapa de satélite é desenhado -->
+    <div id="mapa" aria-label="Mapa de satélite para marcar o terreno"></div>
+
+    <!-- Botões flutuantes -->
+    <div class="map-controls">
+      <button id="btn-gps" class="map-fab" type="button" aria-label="Centralizar na minha localização">
+        <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false">
+          <path d="M440-42v-82q-133-13-225.5-105.5T109-440H27v-80h82q13-133 105.5-225.5T440-838v-82h80v82q133 13 225.5 105.5T851-520h82v80h-82q-13 133-105.5 225.5T520-124v82h-80Zm40-158q116 0 198-82t82-198q0-116-82-198t-198-82q-116 0-198 82t-82 198q0 116 82 198t198 82Zm0-120q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47Zm0-80q33 0 56.5-23.5T560-480q0-33-23.5-56.5T480-560q-33 0-56.5 23.5T400-480q0 33 23.5 56.5T480-400Z"/>
+        </svg>
+      </button>
+      <button id="btn-zoom-mais" class="map-fab" type="button" aria-label="Aproximar">+</button>
+      <button id="btn-zoom-menos" class="map-fab" type="button" aria-label="Afastar">−</button>
+      <button id="btn-desenhar" class="map-fab" type="button" aria-label="Adicionar pontos">
+        <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false">
+          <path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Painel inferior: área e ações -->
+    <section class="map-panel">
+      <div class="map-stats">
+        <span class="map-stats-label">Área marcada</span>
+        <span class="map-stats-value" id="area-valor">0,00 ha</span>
+      </div>
+
+      <p class="map-message" id="mensagem-mapa" role="status" aria-live="polite">
+        Toque no mapa para começar a marcar o perímetro.
+      </p>
+
+      <div class="map-actions">
+        <button id="btn-desfazer" class="btn btn-secundario" type="button" disabled>Desfazer</button>
+        <button id="btn-limpar" class="btn btn-perigo" type="button" disabled>Reiniciar</button>
+        <button id="btn-fechar" class="btn btn-secundario" type="button" disabled>Fechar polígono</button>
+        <button id="btn-confirmar" class="btn btn-primary" type="button" disabled>Confirmar</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Biblioteca de mapas (carregada antes do nosso código) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
+
+  <script type="module" src="js/maps.js"></script>
+
+  <script>
+    // A seta de voltar leva para o detalhe do terreno que está sendo marcado
+    (function () {
+      const id = new URLSearchParams(window.location.search).get('id');
+      const voltar = document.querySelector('.back-link');
+      if (voltar) {
+        voltar.href = id ? `terreno.html?id=${encodeURIComponent(id)}` : 'index.html';
+      }
+    })();
+  </script>
+</body>
+</html>

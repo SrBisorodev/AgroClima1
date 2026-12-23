@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173E32">
+  <title>AgroClima · Novo terreno</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/fields.css">
+  <link rel="stylesheet" href="css/tema.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <a href="index.html" class="back-link" aria-label="Voltar para Meus terrenos">←</a>
+    <p class="header-title">Novo terreno</p>
+    <span class="header-spacer" aria-hidden="true"></span>
+  </header>
+
+  <main class="app-main">
+    <form id="form-terreno" class="field-form" novalidate>
+
+      <div class="form-group">
+        <label for="campo-nome">Nome do terreno</label>
+        <input
+          id="campo-nome"
+          name="nome"
+          type="text"
+          maxlength="60"
+          placeholder="Ex.: Sítio São José"
+          autocomplete="off"
+          required
+        >
+        <p class="field-error" id="erro-nome" hidden></p>
+      </div>
+
+      <fieldset class="form-group">
+        <legend>Cultura</legend>
+        <div class="radio-options">
+          <label class="radio-card">
+            <input type="radio" name="cultura" value="cafe-conilon">
+            <span>Café Conilon</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="cultura" value="pimenta-do-reino">
+            <span>Pimenta-do-reino</span>
+          </label>
+        </div>
+        <p class="field-error" id="erro-cultura" hidden></p>
+      </fieldset>
+
+      <p class="form-hint">
+        Na próxima tela você desenhará o terreno no mapa de satélite.
+        <!-- Mapa: Etapa 3 -->
+      </p>
+
+      <button id="btn-salvar" class="btn btn-primary btn-block" type="submit">
+        Continuar
+      </button>
+
+    </form>
+
+    <p id="mensagem-sucesso" class="success-message" hidden>
+      Terreno salvo com sucesso.
+    </p>
+  </main>
+
+  <script type="module" src="js/novo-terreno.js"></script>
+</body>
+</html>
