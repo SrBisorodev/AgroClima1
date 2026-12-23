@@ -1,1 +1,195 @@
+/* ==========================================================
+   components.css
+   Cabeçalho, botões, cartões de terreno, prévia e estado vazio.
+   Versão completa: substitui todas as versões anteriores.
+   ========================================================== */
 
+/* ---------- Cabeçalho ---------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(var(--espaco) + env(safe-area-inset-top, 0px)) var(--espaco) var(--espaco);
+  background: var(--verde-escuro);
+  color: var(--branco);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--branco);
+}
+
+.brand-slogan {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--verde-claro);
+}
+
+/* ---------- Botão de ícone (+) ---------- */
+.icon-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--verde-principal);
+  color: var(--branco);
+  font-family: inherit;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.icon-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--raio);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--verde-principal);
+  color: var(--branco);
+}
+
+.btn-primary:active {
+  background: var(--verde-escuro);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ---------- Estado vazio ---------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espaco);
+  margin-top: 48px;
+  padding: 0 var(--espaco);
+  text-align: center;
+}
+
+.empty-text {
+  max-width: 320px;
+  color: var(--texto-suave);
+}
+
+/* ---------- Lista de terrenos ---------- */
+.field-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.field-item-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.field-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--verde-escuro);
+  overflow-wrap: anywhere;
+}
+
+.field-culture {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field-meta {
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+/* ---------- Prévia do terreno no cartão ---------- */
+.field-map-preview {
+  height: 140px;
+  padding: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #E9F0EA;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.field-map-preview svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.field-item .btn {
+  margin-top: 4px;
+}
