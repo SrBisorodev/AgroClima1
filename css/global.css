@@ -1,0 +1,112 @@
+/* ==========================================================
+   global.css
+   Cores da identidade, tipografia, fundo e tokens do visual
+   "vidro líquido". Versão completa.
+   ========================================================== */
+
+:root {
+  /* Identidade visual AgroClima */
+  --verde-escuro: #173E32;
+  --verde-principal: #26734D;
+  --verde-claro: #B5E6A8;
+  --fundo: #F5F7F4;
+  --branco: #FFFFFF;
+  --texto: #111A16;
+
+  /* Apoio */
+  --texto-suave: #4A5A52;
+  --borda: #DDE5DF;
+
+  /* Formas e espaçamentos */
+  --raio: 14px;
+  --raio-grande: 22px;
+  --espaco: 16px;
+
+  /* Vidro líquido */
+  --vidro: rgba(255, 255, 255, 0.52);
+  --vidro-forte: rgba(255, 255, 255, 0.78);
+  --vidro-borda: rgba(255, 255, 255, 0.7);
+  --vidro-sombra: 0 10px 30px rgba(23, 62, 50, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --vidro-desfoque: blur(18px) saturate(160%);
+
+  /* Tipografia */
+  --fonte: "Inter", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Cada elemento inclui padding e borda no tamanho total */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Fundo verde suave com degradê, visível por trás do vidro */
+html {
+  min-height: 100%;
+  background: linear-gradient(160deg, #EEF5EF 0%, #E3EDE5 50%, #D6E7DC 100%);
+  background-attachment: fixed;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  font-family: var(--fonte);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+/* Manchas de luz verdes, fixas atrás do conteúdo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(181, 230, 168, 0.6), transparent 42%),
+    radial-gradient(circle at 88% 28%, rgba(38, 115, 77, 0.16), transparent 48%),
+    radial-gradient(circle at 30% 92%, rgba(181, 230, 168, 0.5), transparent 52%),
+    radial-gradient(circle at 95% 95%, rgba(255, 255, 255, 0.7), transparent 40%);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+/* Foco visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 3px solid rgba(38, 115, 77, 0.45);
+  outline-offset: 2px;
+}
+
+/* Garante que o atributo hidden sempre esconda o elemento */
+[hidden] {
+  display: none !important;
+}
+
+/* Reduz animações para quem pede menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

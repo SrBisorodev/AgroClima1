@@ -1,0 +1,19 @@
+/* ==========================================================
+   navigation.css
+   Layout da área principal e título das telas.
+   ========================================================== */
+
+.app-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--espaco);
+  padding-bottom: calc(var(--espaco) + env(safe-area-inset-bottom, 0px));
+}
+
+.page-title {
+  margin-top: 8px;
+  margin-bottom: var(--espaco);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--verde-escuro);
+}

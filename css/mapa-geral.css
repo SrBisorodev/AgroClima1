@@ -1,0 +1,86 @@
+/* ==========================================================
+   mapa-geral.css
+   Mapa de todos os terrenos na tela "Meus terrenos".
+   ========================================================== */
+
+.mapa-geral {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 14px;
+  border: 1px solid var(--vidro-borda);
+  border-radius: var(--raio-grande);
+  background: var(--vidro);
+  -webkit-backdrop-filter: var(--vidro-desfoque);
+  backdrop-filter: var(--vidro-desfoque);
+  box-shadow: var(--vidro-sombra);
+}
+
+.mapa-geral-titulo {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--verde-escuro);
+}
+
+#mapa-geral {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 16px;
+  background: #DDE8DF;
+}
+
+.mapa-coordenadas {
+  font-size: 13px;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.mapa-mensagem {
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.mapa-mensagem.erro {
+  color: #B3261E;
+}
+
+.mapa-geral-acoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mapa-acao {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: var(--verde-escuro);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.mapa-acao:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Nomes dos municípios ---------- */
+.municipio-nome {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #FFFFFF;
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+  pointer-events: none;
+}

@@ -1,0 +1,536 @@
+/* ==========================================================
+   tema.css
+   Visual "liquid glass" minimalista para todo o app.
+   Carregado por último em cada página: sobrescreve os estilos
+   anteriores. Para voltar ao visual antigo, remova a linha
+   <link ... tema.css> das páginas HTML.
+   ========================================================== */
+
+:root {
+  --vidro-base: rgba(255, 255, 255, 0.45);
+  --vidro-denso: rgba(255, 255, 255, 0.82);
+  --vidro-linha: rgba(255, 255, 255, 0.7);
+  --vidro-brilho: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --sombra-suave: 0 10px 30px rgba(17, 26, 22, 0.08);
+  --desfoque-vidro: blur(24px) saturate(170%);
+  --raio-cartao: 22px;
+  --raio-botao: 999px;
+}
+
+body {
+  color: var(--texto);
+}
+
+/* ---------- Cabeçalho ---------- */
+.app-header {
+  background: var(--vidro-base);
+  -webkit-backdrop-filter: var(--desfoque-vidro);
+  backdrop-filter: var(--desfoque-vidro);
+  border-bottom: 1px solid var(--vidro-linha);
+  box-shadow: var(--sombra-suave);
+  color: var(--verde-escuro);
+}
+
+.brand-logo {
+  filter: none;
+}
+
+.brand-name {
+  color: var(--verde-escuro);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-slogan {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.header-title {
+  color: var(--verde-escuro);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.page-title {
+  margin: 8px 0 16px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--verde-escuro);
+}
+
+.back-link {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--vidro-denso);
+  border: 1px solid var(--vidro-linha);
+  box-shadow: var(--sombra-suave);
+  -webkit-backdrop-filter: var(--desfoque-vidro);
+  backdrop-filter: var(--desfoque-vidro);
+  color: var(--verde-escuro);
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(47, 138, 92, 0.95), rgba(38, 115, 77, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 18px rgba(38, 115, 77, 0.3), var(--vidro-brilho);
+  color: #fff;
+  font-size: 24px;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+  min-height: 50px;
+  border-radius: var(--raio-botao);
+  letter-spacing: 0.005em;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, rgba(47, 138, 92, 0.95), rgba(38, 115, 77, 0.95));
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 22px rgba(38, 115, 77, 0.25), var(--vidro-brilho);
+}
+
+.btn-secundario,
+.btn-expandir,
+.mapa-acao {
+  background: var(--vidro-denso);
+  color: var(--verde-escuro);
+  border: 1px solid var(--vidro-linha);
+  box-shadow: var(--sombra-suave);
+}
+
+.btn-perigo {
+  background: var(--vidro-denso);
+  color: #B3261E;
+  border: 1px solid rgba(179, 38, 30, 0.25);
+  box-shadow: var(--sombra-suave);
+}
+
+.btn-expandir {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.btn:disabled,
+.btn-primary:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+/* ---------- Superfícies de vidro ---------- */
+.empty-state,
+.field-item,
+.mapa-geral {
+  background: var(--vidro-base);
+  -webkit-backdrop-filter: var(--desfoque-vidro);
+  backdrop-filter: var(--desfoque-vidro);
+  border: 1px solid var(--vidro-linha);
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra-suave), var(--vidro-brilho);
+}
+
+.empty-text {
+  color: var(--texto-suave);
+}
+
+/* ---------- Lista de terrenos ---------- */
+.field-list {
+  gap: 14px;
+}
+
+.field-item {
+  padding: 18px;
+  gap: 12px;
+}
+
+.field-name {
+  color: var(--verde-escuro);
+  font-weight: 650;
+}
+
+.field-culture {
+  background: rgba(181, 230, 168, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: var(--verde-escuro);
+  font-weight: 600;
+}
+
+.field-meta {
+  color: var(--texto-suave);
+}
+
+.field-map-preview {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(181, 230, 168, 0.3));
+  border: 1px solid var(--vidro-linha);
+  border-radius: 16px;
+}
+
+/* ---------- Formulário ---------- */
+.form-group label,
+.form-group legend {
+  color: var(--verde-escuro);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input[type="text"] {
+  min-height: 52px;
+  background: var(--vidro-denso);
+  border: 1px solid var(--vidro-linha);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 2px rgba(17, 26, 22, 0.06);
+}
+
+.form-group input[type="text"]:focus {
+  border-color: var(--verde-principal);
+  box-shadow: 0 0 0 4px rgba(38, 115, 77, 0.14);
+}
+
+.radio-card {
+  min-height: 60px;
+  background: var(--vidro-denso);
+  border: 1px solid var(--vidro-linha);
+  border-radius: 18px;
+  box-shadow: var(--sombra-suave);
+  color: var(--texto);
+}
+
+.radio-card:has(input:checked) {
+  background: rgba(181, 230, 168, 0.6);
+  border-color: rgba(38, 115, 77, 0.5);
+  color: var(--verde-escuro);
+}
+
+.form-hint {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.field-error {
+  color: #B3261E;
+  font-size: 13px;
+}
+
+.success-message {
+  background: rgba(181, 230, 168, 0.75);
+  border: 1px solid var(--vidro-linha);
+  border-radius: 16px;
+  color: var(--verde-escuro);
+}
+
+/* ---------- Telas de mapa ---------- */
+.map-header {
+  background: transparent;
+  gap: 10px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 12px;
+}
+
+.map-title {
+  flex: 1;
+  padding: 9px 16px;
+  text-align: center;
+  border-radius: var(--raio-botao);
+  background: var(--vidro-denso);
+  -webkit-backdrop-filter: var(--desfoque-vidro);
+  backdrop-filter: var(--desfoque-vidro);
+  border: 1px solid var(--vidro-linha);
+  box-shadow: var(--sombra-suave);
+  color: var(--verde-escuro);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.map-fab {
+  width: 44px;
+  height: 44px;
+  background: var(--vidro-denso);
+  -webkit-backdrop-filter: var(--desfoque-vidro);
+  backdrop-filter: var(--desfoque-vidro);
+  border: 1px solid var(--vidro-linha);
+  box-shadow: var(--sombra-suave);
+  color: var(--verde-escuro);
+}
+
+.map-fab.ativo {
+  background: rgba(38, 115, 77, 0.92);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+.map-panel {
+  background: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: var(--desfoque-vidro);
+  backdrop-filter: var(--desfoque-vidro);
+  border: 1px solid var(--vidro-linha);
+  border-bottom: none;
+  border-radius: 26px 26px 0 0;
+  box-shadow: 0 -12px 34px rgba(17, 26, 22, 0.14), var(--vidro-brilho);
+}
+
+.map-stats-label {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.map-stats-value {
+  color: var(--verde-escuro);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.map-message {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.map-message.erro {
+  color: #B3261E;
+}
+
+.map-actions .btn {
+  min-height: 46px;
+  font-size: 15px;
+}
+
+.polygon-list {
+  gap: 8px;
+}
+
+.polygon-item {
+  min-height: 46px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--vidro-linha);
+  border-radius: 16px;
+  color: var(--texto);
+}
+
+.polygon-item.selecionado {
+  background: rgba(181, 230, 168, 0.6);
+  border-color: rgba(38, 115, 77, 0.5);
+  font-weight: 600;
+}
+
+.polygon-swatch {
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(17, 26, 22, 0.12);
+}
+
+.terreno-panel {
+  max-height: 58dvh;
+}
+
+/* ---------- Clima ---------- */
+.weather-panel {
+  gap: 14px;
+}
+
+.clima-titulo {
+  color: var(--verde-escuro);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.clima-atualizacao,
+.clima-nota {
+  color: var(--texto-suave);
+}
+
+.clima-secao-titulo {
+  color: var(--verde-escuro);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.clima-grade {
+  gap: 10px;
+}
+
+.clima-metrica,
+.clima-hora,
+.clima-dia {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--vidro-linha);
+  border-radius: 16px;
+  box-shadow: var(--vidro-brilho);
+}
+
+.clima-metrica-rotulo {
+  color: var(--texto-suave);
+}
+
+.clima-metrica-valor {
+  color: var(--texto);
+  font-weight: 650;
+}
+
+.clima-hora {
+  color: var(--texto-suave);
+}
+
+.clima-hora strong {
+  color: var(--texto);
+}
+
+.clima-aviso {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px dashed rgba(17, 26, 22, 0.18);
+  border-radius: 16px;
+  color: var(--texto-suave);
+}
+
+.clima-aviso.erro {
+  color: #B3261E;
+}
+
+.clima-aviso.alerta {
+  background: rgba(255, 243, 214, 0.85);
+  border: 1px solid rgba(233, 201, 138, 0.9);
+  color: #7A5314;
+}
+
+/* ---------- Mapa geral da tela inicial ---------- */
+.mapa-geral {
+  padding: 16px;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.mapa-geral-titulo {
+  color: var(--verde-escuro);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#mapa-geral {
+  border-radius: 18px;
+  border: 1px solid var(--vidro-linha);
+  box-shadow: var(--vidro-brilho);
+}
+
+.mapa-coordenadas,
+.mapa-mensagem {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.mapa-mensagem.erro {
+  color: #B3261E;
+}
+
+.mapa-geral-acoes {
+  gap: 10px;
+}
+
+.mapa-acao {
+  min-height: 44px;
+  border-radius: var(--raio-botao);
+  font-size: 14px;
+}
+
+/* ---------- Aviso ao abrir outra tela ---------- */
+.aviso-navegacao {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(238, 245, 239, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: aparecer 0.2s ease-out;
+}
+
+.aviso-navegacao-pilula {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--vidro-denso);
+  -webkit-backdrop-filter: var(--desfoque-vidro);
+  backdrop-filter: var(--desfoque-vidro);
+  border: 1px solid var(--vidro-linha);
+  box-shadow: var(--sombra-suave);
+  color: var(--verde-escuro);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.aviso-navegacao-bolinha {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--verde-principal);
+  animation: pulsar 0.9s ease-in-out infinite;
+}
+
+@keyframes pulsar {
+  0%, 100% { transform: scale(0.7); opacity: 0.5; }
+  50% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- Ícone do botão de GPS ---------- */
+.map-fab svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+  fill: currentColor;
+}
+
+/* ---------- Edição do terreno ---------- */
+.edicao-terreno {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.form-nome {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-nome input {
+  min-height: 50px;
+  padding: 0 14px;
+  background: var(--vidro-denso);
+  border: 1px solid var(--vidro-linha);
+  border-radius: 16px;
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.form-nome input:focus {
+  outline: none;
+  border-color: var(--verde-principal);
+  box-shadow: 0 0 0 4px rgba(38, 115, 77, 0.14);
+}
+
+.form-nome-acoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}

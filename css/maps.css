@@ -1,0 +1,252 @@
+/* ==========================================================
+   maps.css
+   Mapa de satélite, botões flutuantes e painel inferior.
+   ========================================================== */
+
+/* ---------- Layout da tela do mapa ---------- */
+.map-screen {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.map-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 12px;
+  background: linear-gradient(to bottom, rgba(23, 62, 50, 0.92), rgba(23, 62, 50, 0));
+  color: var(--branco);
+  pointer-events: none;
+}
+
+.map-header > * {
+  pointer-events: auto;
+}
+
+.map-title {
+  font-size: 16px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* ---------- Área do mapa ---------- */
+#mapa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Marcadores de vértice e cursor de desenho */
+#mapa canvas {
+  touch-action: none;
+}
+
+/* ---------- Botões flutuantes ---------- */
+.map-controls {
+  position: absolute;
+  right: 12px;
+  top: calc(72px + env(safe-area-inset-top, 0px));
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.map-fab {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  background: var(--branco);
+  color: var(--verde-escuro);
+  font-size: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+.map-fab:active {
+  background: #EEF7EF;
+}
+
+.map-fab:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.map-fab.ativo {
+  background: var(--verde-principal);
+  color: var(--branco);
+  border-color: var(--verde-principal);
+}
+
+/* ---------- Painel inferior ---------- */
+.map-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: var(--branco);
+  border-top: 1px solid var(--borda);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.map-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.map-stats-label {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.map-stats-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--verde-escuro);
+}
+
+.map-message {
+  font-size: 14px;
+  color: var(--texto-suave);
+  min-height: 20px;
+}
+
+.map-message.erro {
+  color: #B3261E;
+}
+
+.map-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.map-actions .btn {
+  min-height: 48px;
+  font-size: 15px;
+}
+
+.btn-secundario {
+  background: var(--branco);
+  color: var(--verde-escuro);
+  border: 1px solid var(--borda);
+}
+
+.btn-perigo {
+  background: var(--branco);
+  color: #B3261E;
+  border: 1px solid #E8B4B0;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- Desenho: classe de apoio ---------- */
+.mapa-modo-desenho {
+  cursor: crosshair;
+}
+
+/* ---------- Tela de detalhes do terreno ---------- */
+.terreno-panel {
+  max-height: 55dvh;
+  overflow-y: auto;
+}
+
+.painel-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.painel-detalhes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-expandir {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--branco);
+  color: var(--verde-escuro);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.polygon-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.polygon-item {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--branco);
+  color: var(--texto);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.polygon-item.selecionado {
+  border-color: var(--verde-principal);
+  background: #EEF7EF;
+  font-weight: 600;
+}
+
+.polygon-swatch {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--branco);
+  box-shadow: 0 0 0 1px var(--borda);
+}
+
+.weather-placeholder {
+  padding: 12px;
+  border: 1px dashed var(--borda);
+  border-radius: var(--raio);
+  background: var(--fundo);
+  color: var(--texto-suave);
+  font-size: 14px;
+}

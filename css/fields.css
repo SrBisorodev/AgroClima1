@@ -1,0 +1,134 @@
+/* ==========================================================
+   fields.css
+   Formulário de cadastro de terreno.
+   ========================================================== */
+
+/* ---------- Cabeçalho da tela de cadastro ---------- */
+.back-link {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--branco);
+  text-decoration: none;
+  font-size: 22px;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--branco);
+}
+
+.header-spacer {
+  width: 44px;
+}
+
+/* ---------- Grupos de campos ---------- */
+.field-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.form-group label,
+.form-group legend {
+  font-weight: 600;
+  color: var(--verde-escuro);
+  padding: 0;
+  margin-bottom: 4px;
+}
+
+.form-group input[type="text"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--branco);
+  color: var(--texto);
+  font-size: 16px; /* evita zoom automático no iPhone */
+}
+
+.form-group input[type="text"]:focus {
+  outline: none;
+  border-color: var(--verde-principal);
+  box-shadow: 0 0 0 3px rgba(38, 115, 77, 0.15);
+}
+
+.form-group input[aria-invalid="true"] {
+  border-color: #B3261E;
+}
+
+/* ---------- Escolha de cultura ---------- */
+.radio-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.radio-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 12px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--branco);
+  color: var(--texto);
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+}
+
+.radio-card input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radio-card:has(input:checked) {
+  border-color: var(--verde-principal);
+  background: #EEF7EF;
+  color: var(--verde-escuro);
+  font-weight: 600;
+}
+
+/* ---------- Mensagens ---------- */
+.field-error {
+  color: #B3261E;
+  font-size: 14px;
+}
+
+.form-hint {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.success-message {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: var(--raio);
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---------- Botão de largura total ---------- */
+.btn-block {
+  width: 100%;
+}
