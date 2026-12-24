@@ -30,7 +30,7 @@
   --vidro-desfoque: blur(18px) saturate(160%);
 
   /* Tipografia */
-  --fonte: "Inter", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --fonte: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 /* Cada elemento inclui padding e borda no tamanho total */
